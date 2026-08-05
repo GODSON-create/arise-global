@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AriseRouteImport } from './routes/arise'
 import { Route as AriseIndexRouteImport } from './routes/arise.index'
+import { Route as AriseAdminRouteImport } from './routes/arise.admin'
 import { Route as AriseAuthRouteImport } from './routes/arise.auth'
 import { Route as AriseSearchRouteImport } from './routes/arise.search'
 import { Route as AriseCompaniesIndexRouteImport } from './routes/arise.companies.index'
@@ -36,6 +37,11 @@ const AriseRoute = AriseRouteImport.update({
 const AriseIndexRoute = AriseIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AriseRoute,
+} as any)
+const AriseAdminRoute = AriseAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AriseRoute,
 } as any)
 const AriseAuthRoute = AriseAuthRouteImport.update({
@@ -92,6 +98,7 @@ const AriseRankingsSlugRoute = AriseRankingsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arise': typeof AriseRouteWithChildren
+  '/arise/admin': typeof AriseAdminRoute
   '/arise/auth': typeof AriseAuthRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise/': typeof AriseIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arise/admin': typeof AriseAdminRoute
   '/arise/auth': typeof AriseAuthRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise': typeof AriseIndexRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arise': typeof AriseRouteWithChildren
+  '/arise/admin': typeof AriseAdminRoute
   '/arise/auth': typeof AriseAuthRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise/': typeof AriseIndexRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/arise'
+    | '/arise/admin'
     | '/arise/auth'
     | '/arise/search'
     | '/arise/'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/arise/admin'
     | '/arise/auth'
     | '/arise/search'
     | '/arise'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/arise'
+    | '/arise/admin'
     | '/arise/auth'
     | '/arise/search'
     | '/arise/'
@@ -207,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/arise/'
       preLoaderRoute: typeof AriseIndexRouteImport
+      parentRoute: typeof AriseRoute
+    }
+    '/arise/admin': {
+      id: '/arise/admin'
+      path: '/admin'
+      fullPath: '/arise/admin'
+      preLoaderRoute: typeof AriseAdminRouteImport
       parentRoute: typeof AriseRoute
     }
     '/arise/auth': {
@@ -283,6 +302,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AriseRouteChildren {
+  AriseAdminRoute: typeof AriseAdminRoute
   AriseAuthRoute: typeof AriseAuthRoute
   AriseSearchRoute: typeof AriseSearchRoute
   AriseIndexRoute: typeof AriseIndexRoute
@@ -297,6 +317,7 @@ interface AriseRouteChildren {
 }
 
 const AriseRouteChildren: AriseRouteChildren = {
+  AriseAdminRoute: AriseAdminRoute,
   AriseAuthRoute: AriseAuthRoute,
   AriseSearchRoute: AriseSearchRoute,
   AriseIndexRoute: AriseIndexRoute,
