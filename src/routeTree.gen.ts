@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AriseRouteImport } from './routes/arise'
+import { Route as AriseIndexRouteImport } from './routes/arise.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,38 @@ const AriseRoute = AriseRouteImport.update({
   path: '/arise',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AriseIndexRoute = AriseIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AriseRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/arise': typeof AriseRoute
+  '/arise': typeof AriseRouteWithChildren
+  '/arise/': typeof AriseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/arise': typeof AriseRoute
+  '/arise': typeof AriseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/arise': typeof AriseRoute
+  '/arise': typeof AriseRouteWithChildren
+  '/arise/': typeof AriseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/arise'
+  fullPaths: '/' | '/arise' | '/arise/'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/arise'
-  id: '__root__' | '/' | '/arise'
+  id: '__root__' | '/' | '/arise' | '/arise/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AriseRoute: typeof AriseRoute
+  AriseRoute: typeof AriseRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +73,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AriseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arise/': {
+      id: '/arise/'
+      path: '/'
+      fullPath: '/arise/'
+      preLoaderRoute: typeof AriseIndexRouteImport
+      parentRoute: typeof AriseRoute
+    }
   }
 }
 
+interface AriseRouteChildren {
+  AriseIndexRoute: typeof AriseIndexRoute
+}
+
+const AriseRouteChildren: AriseRouteChildren = {
+  AriseIndexRoute: AriseIndexRoute,
+}
+
+const AriseRouteWithChildren = AriseRoute._addFileChildren(AriseRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AriseRoute: AriseRoute,
+  AriseRoute: AriseRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -38,6 +38,12 @@ function AriseHome() {
   const latest = data.latest as unknown as ArticleCardType[];
   const founders = data.founders as unknown as FounderCardType[];
   const companies = data.companies as unknown as CompanyCardType[];
+  const rankings = data.rankings as unknown as Array<{
+    id: string;
+    title: string;
+    slug: string;
+    description: string | null;
+  }>;
   const lead = featured[0] ?? latest[0];
   const secondary = (featured.slice(1).length ? featured.slice(1) : latest.slice(1)).slice(0, 3);
 
@@ -160,7 +166,7 @@ function AriseHome() {
             href="/arise/rankings"
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.rankings.map((ranking) => (
+            {rankings.map((ranking) => (
               <Link
                 key={ranking.id}
                 to="/arise/rankings/$slug"
