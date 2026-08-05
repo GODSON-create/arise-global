@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AriseRouteImport } from './routes/arise'
 import { Route as AriseIndexRouteImport } from './routes/arise.index'
+import { Route as AriseNewsIndexRouteImport } from './routes/arise.news.index'
+import { Route as AriseNewsSlugRouteImport } from './routes/arise.news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,28 +30,50 @@ const AriseIndexRoute = AriseIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AriseRoute,
 } as any)
+const AriseNewsIndexRoute = AriseNewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => AriseRoute,
+} as any)
+const AriseNewsSlugRoute = AriseNewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => AriseRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arise': typeof AriseRouteWithChildren
   '/arise/': typeof AriseIndexRoute
+  '/arise/news/$slug': typeof AriseNewsSlugRoute
+  '/arise/news/': typeof AriseNewsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arise': typeof AriseIndexRoute
+  '/arise/news/$slug': typeof AriseNewsSlugRoute
+  '/arise/news': typeof AriseNewsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arise': typeof AriseRouteWithChildren
   '/arise/': typeof AriseIndexRoute
+  '/arise/news/$slug': typeof AriseNewsSlugRoute
+  '/arise/news/': typeof AriseNewsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/arise' | '/arise/'
+  fullPaths: '/' | '/arise' | '/arise/' | '/arise/news/$slug' | '/arise/news/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/arise'
-  id: '__root__' | '/' | '/arise' | '/arise/'
+  to: '/' | '/arise' | '/arise/news/$slug' | '/arise/news'
+  id:
+    | '__root__'
+    | '/'
+    | '/arise'
+    | '/arise/'
+    | '/arise/news/$slug'
+    | '/arise/news/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -80,15 +104,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AriseIndexRouteImport
       parentRoute: typeof AriseRoute
     }
+    '/arise/news/': {
+      id: '/arise/news/'
+      path: '/news'
+      fullPath: '/arise/news/'
+      preLoaderRoute: typeof AriseNewsIndexRouteImport
+      parentRoute: typeof AriseRoute
+    }
+    '/arise/news/$slug': {
+      id: '/arise/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/arise/news/$slug'
+      preLoaderRoute: typeof AriseNewsSlugRouteImport
+      parentRoute: typeof AriseRoute
+    }
   }
 }
 
 interface AriseRouteChildren {
   AriseIndexRoute: typeof AriseIndexRoute
+  AriseNewsSlugRoute: typeof AriseNewsSlugRoute
+  AriseNewsIndexRoute: typeof AriseNewsIndexRoute
 }
 
 const AriseRouteChildren: AriseRouteChildren = {
   AriseIndexRoute: AriseIndexRoute,
+  AriseNewsSlugRoute: AriseNewsSlugRoute,
+  AriseNewsIndexRoute: AriseNewsIndexRoute,
 }
 
 const AriseRouteWithChildren = AriseRoute._addFileChildren(AriseRouteChildren)
