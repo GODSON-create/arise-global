@@ -7,8 +7,8 @@ export function Portrait({
   className,
 }: {
   name: string;
-  src?: string | null;
-  className?: string;
+  src?: string | null | undefined;
+  className?: string | undefined;
 }) {
   if (src) {
     return (

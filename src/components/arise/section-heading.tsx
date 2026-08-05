@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 export function SectionHeading({
@@ -11,7 +11,7 @@ export function SectionHeading({
   eyebrow?: string;
   title: string;
   description?: string;
-  href?: string;
+  href?: LinkProps["to"];
   linkLabel?: string;
 }) {
   return (
