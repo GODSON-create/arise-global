@@ -160,8 +160,8 @@ function Fact({
   icon,
 }: {
   label: string;
-  value?: string | null;
-  icon?: React.ReactNode;
+  value?: string | null | undefined;
+  icon?: React.ReactNode | undefined;
 }) {
   if (!value) return null;
   return (
