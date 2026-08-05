@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { clean } from "./admin-payload";
 
 const optionalText = z.string().trim().max(20000).optional().nullable();
 
@@ -168,8 +169,8 @@ export const saveArticle = createServerFn({ method: "POST" })
         values.status === "published" ? (values.published_at ?? new Date().toISOString()) : null,
     };
     const query = id
-      ? context.supabase.from("articles").update(payload).eq("id", id)
-      : context.supabase.from("articles").insert(payload);
+      ? context.supabase.from("articles").update(clean(payload)).eq("id", id)
+      : context.supabase.from("articles").insert(clean(payload));
     const { error } = await query;
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -200,8 +201,8 @@ export const saveFounder = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { id, ...values } = data;
     const query = id
-      ? context.supabase.from("founders").update(values).eq("id", id)
-      : context.supabase.from("founders").insert(values);
+      ? context.supabase.from("founders").update(clean(values)).eq("id", id)
+      : context.supabase.from("founders").insert(clean(values));
     const { error } = await query;
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -229,8 +230,8 @@ export const saveCompany = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { id, ...values } = data;
     const query = id
-      ? context.supabase.from("companies").update(values).eq("id", id)
-      : context.supabase.from("companies").insert(values);
+      ? context.supabase.from("companies").update(clean(values)).eq("id", id)
+      : context.supabase.from("companies").insert(clean(values));
     const { error } = await query;
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -268,8 +269,8 @@ export const saveRanking = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { id, ...values } = data;
     const query = id
-      ? context.supabase.from("rankings").update(values).eq("id", id)
-      : context.supabase.from("rankings").insert(values);
+      ? context.supabase.from("rankings").update(clean(values)).eq("id", id)
+      : context.supabase.from("rankings").insert(clean(values));
     const { error } = await query;
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -290,8 +291,8 @@ export const saveRankingEntry = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { id, ...values } = data;
     const query = id
-      ? context.supabase.from("ranking_entries").update(values).eq("id", id)
-      : context.supabase.from("ranking_entries").insert(values);
+      ? context.supabase.from("ranking_entries").update(clean(values)).eq("id", id)
+      : context.supabase.from("ranking_entries").insert(clean(values));
     const { error } = await query;
     if (error) throw new Error(error.message);
     return { ok: true };
