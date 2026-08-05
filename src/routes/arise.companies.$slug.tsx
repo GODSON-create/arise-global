@@ -62,10 +62,7 @@ function CompanyProfile() {
     industry?: string | null;
     headquarters?: string | null;
     founded_year?: number | null;
-    employee_range?: string | null;
-    website_url?: string | null;
-    funding_stage?: string | null;
-    total_funding?: string | null;
+    website?: string | null;
   };
 
   return (
@@ -133,13 +130,11 @@ function CompanyProfile() {
               <Fact label="Industry" value={org.industry} />
               <Fact label="Headquarters" value={org.headquarters} icon={<MapPin className="size-3.5" />} />
               <Fact label="Founded" value={org.founded_year ? String(org.founded_year) : null} />
-              <Fact label="Team" value={org.employee_range} icon={<Users className="size-3.5" />} />
-              <Fact label="Stage" value={org.funding_stage} />
-              <Fact label="Total funding" value={org.total_funding} />
+              <Fact label="Leadership" value={team.length ? `${team.length} profiled` : null} icon={<Users className="size-3.5" />} />
             </dl>
-            {org.website_url ? (
+            {org.website ? (
               <a
-                href={org.website_url}
+                href={org.website}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"

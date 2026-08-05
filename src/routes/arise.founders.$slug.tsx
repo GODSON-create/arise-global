@@ -60,13 +60,13 @@ function FounderProfile() {
     company_name?: string | null;
     country?: string | null;
     short_bio?: string | null;
-    bio?: string | null;
-    website_url?: string | null;
-    twitter_url?: string | null;
-    linkedin_url?: string | null;
+    biography?: string | null;
+    website?: string | null;
+    socials?: { twitter?: string; linkedin?: string } | null;
     achievements?: string[] | null;
     company?: { name: string; slug: string; industry?: string | null } | null;
   };
+  const socials = person.socials ?? {};
 
   return (
     <PublicShell>
@@ -93,18 +93,18 @@ function FounderProfile() {
                   {person.country}
                 </span>
               ) : null}
-              {person.website_url ? (
-                <a href={person.website_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
+              {person.website ? (
+                <a href={person.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
                   <Globe className="size-4" /> Website
                 </a>
               ) : null}
-              {person.twitter_url ? (
-                <a href={person.twitter_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
+              {socials.twitter ? (
+                <a href={socials.twitter} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
                   <Twitter className="size-4" /> X
                 </a>
               ) : null}
-              {person.linkedin_url ? (
-                <a href={person.linkedin_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
+              {socials.linkedin ? (
+                <a href={socials.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
                   <Linkedin className="size-4" /> LinkedIn
                 </a>
               ) : null}
@@ -116,7 +116,7 @@ function FounderProfile() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
         <div>
           <div className="prose-arise">
-            {(person.bio ?? person.short_bio ?? "")
+            {(person.biography ?? person.short_bio ?? "")
               .split(/\n{2,}/)
               .filter(Boolean)
               .map((block, index) => (
