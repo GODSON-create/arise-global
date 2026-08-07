@@ -105,6 +105,65 @@ export type Database = {
           },
         ]
       }
+      builder_shoutouts: {
+        Row: {
+          blurb: string | null
+          category: string | null
+          company: string | null
+          created_at: string
+          featured: boolean
+          founder_id: string | null
+          id: string
+          image_url: string | null
+          link: string | null
+          location: string | null
+          name: string
+          published: boolean
+          shoutout_date: string
+          updated_at: string
+        }
+        Insert: {
+          blurb?: string | null
+          category?: string | null
+          company?: string | null
+          created_at?: string
+          featured?: boolean
+          founder_id?: string | null
+          id?: string
+          image_url?: string | null
+          link?: string | null
+          location?: string | null
+          name: string
+          published?: boolean
+          shoutout_date?: string
+          updated_at?: string
+        }
+        Update: {
+          blurb?: string | null
+          category?: string | null
+          company?: string | null
+          created_at?: string
+          featured?: boolean
+          founder_id?: string | null
+          id?: string
+          image_url?: string | null
+          link?: string | null
+          location?: string | null
+          name?: string
+          published?: boolean
+          shoutout_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builder_shoutouts_founder_id_fkey"
+            columns: ["founder_id"]
+            isOneToOne: false
+            referencedRelation: "founders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           accent: string
@@ -189,6 +248,36 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          name: string
+          subject: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message: string
+          name: string
+          subject?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name?: string
+          subject?: string | null
+        }
+        Relationships: []
+      }
       founders: {
         Row: {
           achievements: string[]
@@ -269,6 +358,84 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+        }
+        Relationships: []
+      }
+      nominations: {
+        Row: {
+          admin_note: string | null
+          category: string
+          created_at: string
+          description: string
+          id: string
+          link: string | null
+          location: string | null
+          nominator_email: string | null
+          nominator_name: string | null
+          nominator_user_id: string | null
+          nominee_name: string
+          organization: string | null
+          photo_url: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          admin_note?: string | null
+          category: string
+          created_at?: string
+          description: string
+          id?: string
+          link?: string | null
+          location?: string | null
+          nominator_email?: string | null
+          nominator_name?: string | null
+          nominator_user_id?: string | null
+          nominee_name: string
+          organization?: string | null
+          photo_url?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string | null
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          link?: string | null
+          location?: string | null
+          nominator_email?: string | null
+          nominator_name?: string | null
+          nominator_user_id?: string | null
+          nominee_name?: string
+          organization?: string | null
+          photo_url?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -396,6 +563,158 @@ export type Database = {
         }
         Relationships: []
       }
+      votes: {
+        Row: {
+          created_at: string
+          id: string
+          nominee_id: string
+          round_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          nominee_id: string
+          round_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          nominee_id?: string
+          round_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "votes_nominee_id_fkey"
+            columns: ["nominee_id"]
+            isOneToOne: false
+            referencedRelation: "voting_nominees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votes_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "voting_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      voting_nominees: {
+        Row: {
+          blurb: string | null
+          company_id: string | null
+          created_at: string
+          founder_id: string | null
+          id: string
+          image_url: string | null
+          name: string
+          nomination_id: string | null
+          organization: string | null
+          position: number
+          round_id: string
+        }
+        Insert: {
+          blurb?: string | null
+          company_id?: string | null
+          created_at?: string
+          founder_id?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          nomination_id?: string | null
+          organization?: string | null
+          position?: number
+          round_id: string
+        }
+        Update: {
+          blurb?: string | null
+          company_id?: string | null
+          created_at?: string
+          founder_id?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          nomination_id?: string | null
+          organization?: string | null
+          position?: number
+          round_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "voting_nominees_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "voting_nominees_founder_id_fkey"
+            columns: ["founder_id"]
+            isOneToOne: false
+            referencedRelation: "founders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "voting_nominees_nomination_id_fkey"
+            columns: ["nomination_id"]
+            isOneToOne: false
+            referencedRelation: "nominations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "voting_nominees_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "voting_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      voting_rounds: {
+        Row: {
+          category: string | null
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          ends_at: string
+          id: string
+          slug: string
+          starts_at: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          ends_at?: string
+          id?: string
+          slug: string
+          starts_at?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          ends_at?: string
+          id?: string
+          slug?: string
+          starts_at?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -410,9 +729,18 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      is_editor: { Args: never; Returns: boolean }
+      is_moderator: { Args: never; Returns: boolean }
+      vote_tallies: {
+        Args: { _round_id: string }
+        Returns: {
+          nominee_id: string
+          vote_count: number
+        }[]
+      }
     }
     Enums: {
-      app_role: "admin" | "editor" | "user"
+      app_role: "admin" | "editor" | "user" | "moderator"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -540,7 +868,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "editor", "user"],
+      app_role: ["admin", "editor", "user", "moderator"],
     },
   },
 } as const
