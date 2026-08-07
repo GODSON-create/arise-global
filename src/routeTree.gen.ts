@@ -17,6 +17,7 @@ import { Route as AriseAdminRouteImport } from './routes/arise.admin'
 import { Route as AriseAuthRouteImport } from './routes/arise.auth'
 import { Route as AriseContactRouteImport } from './routes/arise.contact'
 import { Route as AriseNominateRouteImport } from './routes/arise.nominate'
+import { Route as ArisePeopleChoiceRouteImport } from './routes/arise.people-choice'
 import { Route as AriseSearchRouteImport } from './routes/arise.search'
 import { Route as AriseAdminIndexRouteImport } from './routes/arise.admin.index'
 import { Route as AriseAdminArticlesRouteImport } from './routes/arise.admin.articles'
@@ -73,6 +74,11 @@ const AriseContactRoute = AriseContactRouteImport.update({
 const AriseNominateRoute = AriseNominateRouteImport.update({
   id: '/nominate',
   path: '/nominate',
+  getParentRoute: () => AriseRoute,
+} as any)
+const ArisePeopleChoiceRoute = ArisePeopleChoiceRouteImport.update({
+  id: '/people-choice',
+  path: '/people-choice',
   getParentRoute: () => AriseRoute,
 } as any)
 const AriseSearchRoute = AriseSearchRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/arise/auth': typeof AriseAuthRoute
   '/arise/contact': typeof AriseContactRoute
   '/arise/nominate': typeof AriseNominateRoute
+  '/arise/people-choice': typeof ArisePeopleChoiceRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise/': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/arise/auth': typeof AriseAuthRoute
   '/arise/contact': typeof AriseContactRoute
   '/arise/nominate': typeof AriseNominateRoute
+  '/arise/people-choice': typeof ArisePeopleChoiceRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/arise/auth': typeof AriseAuthRoute
   '/arise/contact': typeof AriseContactRoute
   '/arise/nominate': typeof AriseNominateRoute
+  '/arise/people-choice': typeof ArisePeopleChoiceRoute
   '/arise/search': typeof AriseSearchRoute
   '/arise/': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/arise/auth'
     | '/arise/contact'
     | '/arise/nominate'
+    | '/arise/people-choice'
     | '/arise/search'
     | '/arise/'
     | '/arise/admin/articles'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/arise/auth'
     | '/arise/contact'
     | '/arise/nominate'
+    | '/arise/people-choice'
     | '/arise/search'
     | '/arise'
     | '/arise/admin/articles'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/arise/auth'
     | '/arise/contact'
     | '/arise/nominate'
+    | '/arise/people-choice'
     | '/arise/search'
     | '/arise/'
     | '/arise/admin/articles'
@@ -384,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/nominate'
       fullPath: '/arise/nominate'
       preLoaderRoute: typeof AriseNominateRouteImport
+      parentRoute: typeof AriseRoute
+    }
+    '/arise/people-choice': {
+      id: '/arise/people-choice'
+      path: '/people-choice'
+      fullPath: '/arise/people-choice'
+      preLoaderRoute: typeof ArisePeopleChoiceRouteImport
       parentRoute: typeof AriseRoute
     }
     '/arise/search': {
@@ -536,6 +555,7 @@ interface AriseRouteChildren {
   AriseAuthRoute: typeof AriseAuthRoute
   AriseContactRoute: typeof AriseContactRoute
   AriseNominateRoute: typeof AriseNominateRoute
+  ArisePeopleChoiceRoute: typeof ArisePeopleChoiceRoute
   AriseSearchRoute: typeof AriseSearchRoute
   AriseIndexRoute: typeof AriseIndexRoute
   AriseCategoriesSlugRoute: typeof AriseCategoriesSlugRoute
@@ -556,6 +576,7 @@ const AriseRouteChildren: AriseRouteChildren = {
   AriseAuthRoute: AriseAuthRoute,
   AriseContactRoute: AriseContactRoute,
   AriseNominateRoute: AriseNominateRoute,
+  ArisePeopleChoiceRoute: ArisePeopleChoiceRoute,
   AriseSearchRoute: AriseSearchRoute,
   AriseIndexRoute: AriseIndexRoute,
   AriseCategoriesSlugRoute: AriseCategoriesSlugRoute,
@@ -579,13 +600,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
