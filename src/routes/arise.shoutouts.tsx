@@ -76,7 +76,7 @@ function ShoutoutsPage() {
                 key={builder.id}
                 className="flex gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
               >
-                <Portrait name={builder.name} src={builder.image_url} className="size-14 shrink-0" />
+                <Portrait name={builder.name} src={builder.image_url} className="size-14 shrink-0 rounded-full" />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate font-semibold">{builder.name}</p>
