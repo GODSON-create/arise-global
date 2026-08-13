@@ -25,8 +25,10 @@ import { Route as AriseSearchRouteImport } from './routes/arise.search'
 import { Route as AriseShoutoutsRouteImport } from './routes/arise.shoutouts'
 import { Route as AriseAdminIndexRouteImport } from './routes/arise.admin.index'
 import { Route as AriseAdminArticlesRouteImport } from './routes/arise.admin.articles'
+import { Route as AriseAdminCategoriesRouteImport } from './routes/arise.admin.categories'
 import { Route as AriseAdminCompaniesRouteImport } from './routes/arise.admin.companies'
 import { Route as AriseAdminFoundersRouteImport } from './routes/arise.admin.founders'
+import { Route as AriseAdminNominationsRouteImport } from './routes/arise.admin.nominations'
 import { Route as AriseAdminRankingsRouteImport } from './routes/arise.admin.rankings'
 import { Route as AriseAdminSubscribersRouteImport } from './routes/arise.admin.subscribers'
 import { Route as AriseCategoriesIndexRouteImport } from './routes/arise.categories.index'
@@ -120,6 +122,11 @@ const AriseAdminArticlesRoute = AriseAdminArticlesRouteImport.update({
   path: '/articles',
   getParentRoute: () => AriseAdminRoute,
 } as any)
+const AriseAdminCategoriesRoute = AriseAdminCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AriseAdminRoute,
+} as any)
 const AriseAdminCompaniesRoute = AriseAdminCompaniesRouteImport.update({
   id: '/companies',
   path: '/companies',
@@ -128,6 +135,11 @@ const AriseAdminCompaniesRoute = AriseAdminCompaniesRouteImport.update({
 const AriseAdminFoundersRoute = AriseAdminFoundersRouteImport.update({
   id: '/founders',
   path: '/founders',
+  getParentRoute: () => AriseAdminRoute,
+} as any)
+const AriseAdminNominationsRoute = AriseAdminNominationsRouteImport.update({
+  id: '/nominations',
+  path: '/nominations',
   getParentRoute: () => AriseAdminRoute,
 } as any)
 const AriseAdminRankingsRoute = AriseAdminRankingsRouteImport.update({
@@ -207,8 +219,10 @@ export interface FileRoutesByFullPath {
   '/arise/shoutouts': typeof AriseShoutoutsRoute
   '/arise/': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
+  '/arise/admin/categories': typeof AriseAdminCategoriesRoute
   '/arise/admin/companies': typeof AriseAdminCompaniesRoute
   '/arise/admin/founders': typeof AriseAdminFoundersRoute
+  '/arise/admin/nominations': typeof AriseAdminNominationsRoute
   '/arise/admin/rankings': typeof AriseAdminRankingsRoute
   '/arise/admin/subscribers': typeof AriseAdminSubscribersRoute
   '/arise/categories/$slug': typeof AriseCategoriesSlugRoute
@@ -237,8 +251,10 @@ export interface FileRoutesByTo {
   '/arise/shoutouts': typeof AriseShoutoutsRoute
   '/arise': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
+  '/arise/admin/categories': typeof AriseAdminCategoriesRoute
   '/arise/admin/companies': typeof AriseAdminCompaniesRoute
   '/arise/admin/founders': typeof AriseAdminFoundersRoute
+  '/arise/admin/nominations': typeof AriseAdminNominationsRoute
   '/arise/admin/rankings': typeof AriseAdminRankingsRoute
   '/arise/admin/subscribers': typeof AriseAdminSubscribersRoute
   '/arise/categories/$slug': typeof AriseCategoriesSlugRoute
@@ -270,8 +286,10 @@ export interface FileRoutesById {
   '/arise/shoutouts': typeof AriseShoutoutsRoute
   '/arise/': typeof AriseIndexRoute
   '/arise/admin/articles': typeof AriseAdminArticlesRoute
+  '/arise/admin/categories': typeof AriseAdminCategoriesRoute
   '/arise/admin/companies': typeof AriseAdminCompaniesRoute
   '/arise/admin/founders': typeof AriseAdminFoundersRoute
+  '/arise/admin/nominations': typeof AriseAdminNominationsRoute
   '/arise/admin/rankings': typeof AriseAdminRankingsRoute
   '/arise/admin/subscribers': typeof AriseAdminSubscribersRoute
   '/arise/categories/$slug': typeof AriseCategoriesSlugRoute
@@ -304,8 +322,10 @@ export interface FileRouteTypes {
     | '/arise/shoutouts'
     | '/arise/'
     | '/arise/admin/articles'
+    | '/arise/admin/categories'
     | '/arise/admin/companies'
     | '/arise/admin/founders'
+    | '/arise/admin/nominations'
     | '/arise/admin/rankings'
     | '/arise/admin/subscribers'
     | '/arise/categories/$slug'
@@ -334,8 +354,10 @@ export interface FileRouteTypes {
     | '/arise/shoutouts'
     | '/arise'
     | '/arise/admin/articles'
+    | '/arise/admin/categories'
     | '/arise/admin/companies'
     | '/arise/admin/founders'
+    | '/arise/admin/nominations'
     | '/arise/admin/rankings'
     | '/arise/admin/subscribers'
     | '/arise/categories/$slug'
@@ -366,8 +388,10 @@ export interface FileRouteTypes {
     | '/arise/shoutouts'
     | '/arise/'
     | '/arise/admin/articles'
+    | '/arise/admin/categories'
     | '/arise/admin/companies'
     | '/arise/admin/founders'
+    | '/arise/admin/nominations'
     | '/arise/admin/rankings'
     | '/arise/admin/subscribers'
     | '/arise/categories/$slug'
@@ -502,6 +526,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AriseAdminArticlesRouteImport
       parentRoute: typeof AriseAdminRoute
     }
+    '/arise/admin/categories': {
+      id: '/arise/admin/categories'
+      path: '/categories'
+      fullPath: '/arise/admin/categories'
+      preLoaderRoute: typeof AriseAdminCategoriesRouteImport
+      parentRoute: typeof AriseAdminRoute
+    }
     '/arise/admin/companies': {
       id: '/arise/admin/companies'
       path: '/companies'
@@ -514,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/founders'
       fullPath: '/arise/admin/founders'
       preLoaderRoute: typeof AriseAdminFoundersRouteImport
+      parentRoute: typeof AriseAdminRoute
+    }
+    '/arise/admin/nominations': {
+      id: '/arise/admin/nominations'
+      path: '/nominations'
+      fullPath: '/arise/admin/nominations'
+      preLoaderRoute: typeof AriseAdminNominationsRouteImport
       parentRoute: typeof AriseAdminRoute
     }
     '/arise/admin/rankings': {
@@ -605,8 +643,10 @@ declare module '@tanstack/react-router' {
 
 interface AriseAdminRouteChildren {
   AriseAdminArticlesRoute: typeof AriseAdminArticlesRoute
+  AriseAdminCategoriesRoute: typeof AriseAdminCategoriesRoute
   AriseAdminCompaniesRoute: typeof AriseAdminCompaniesRoute
   AriseAdminFoundersRoute: typeof AriseAdminFoundersRoute
+  AriseAdminNominationsRoute: typeof AriseAdminNominationsRoute
   AriseAdminRankingsRoute: typeof AriseAdminRankingsRoute
   AriseAdminSubscribersRoute: typeof AriseAdminSubscribersRoute
   AriseAdminIndexRoute: typeof AriseAdminIndexRoute
@@ -614,8 +654,10 @@ interface AriseAdminRouteChildren {
 
 const AriseAdminRouteChildren: AriseAdminRouteChildren = {
   AriseAdminArticlesRoute: AriseAdminArticlesRoute,
+  AriseAdminCategoriesRoute: AriseAdminCategoriesRoute,
   AriseAdminCompaniesRoute: AriseAdminCompaniesRoute,
   AriseAdminFoundersRoute: AriseAdminFoundersRoute,
+  AriseAdminNominationsRoute: AriseAdminNominationsRoute,
   AriseAdminRankingsRoute: AriseAdminRankingsRoute,
   AriseAdminSubscribersRoute: AriseAdminSubscribersRoute,
   AriseAdminIndexRoute: AriseAdminIndexRoute,
