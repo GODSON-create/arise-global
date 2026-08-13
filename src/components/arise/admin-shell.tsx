@@ -1,7 +1,20 @@
 import type { ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Building2, LogOut, Mail, Newspaper, Trophy, Users } from "lucide-react";
+import {
+  BarChart3,
+  Building2,
+  Inbox,
+  LayoutGrid,
+  LogOut,
+  Mail,
+  Megaphone,
+  Newspaper,
+  Shield,
+  Trophy,
+  Users,
+  Vote,
+} from "lucide-react";
 
 import { ThemeToggle } from "@/components/arise/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -13,7 +26,13 @@ const LINKS = [
   { to: "/arise/admin/founders", label: "Founders", icon: Users, exact: false },
   { to: "/arise/admin/companies", label: "Companies", icon: Building2, exact: false },
   { to: "/arise/admin/rankings", label: "Rankings", icon: Trophy, exact: false },
+  { to: "/arise/admin/shoutouts", label: "Spotlight", icon: Megaphone, exact: false },
+  { to: "/arise/admin/nominations", label: "Nominations", icon: Inbox, exact: false },
+  { to: "/arise/admin/voting", label: "People's Choice", icon: Vote, exact: false },
+  { to: "/arise/admin/categories", label: "Categories", icon: LayoutGrid, exact: false },
+  { to: "/arise/admin/messages", label: "Inbox", icon: Mail, exact: false },
   { to: "/arise/admin/subscribers", label: "Subscribers", icon: Mail, exact: false },
+  { to: "/arise/admin/users", label: "Team & roles", icon: Shield, exact: false },
 ] as const;
 
 export function AdminShell({
@@ -34,7 +53,7 @@ export function AdminShell({
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/arise/auth", search: { next: "/arise/admin" }, replace: true });
+    navigate({ to: "/arise/login", search: { next: "/arise/admin" }, replace: true });
   }
 
   return (
